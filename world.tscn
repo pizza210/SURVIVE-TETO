@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://co0pu804d0f7p" path="res://tileset.tres" id="1_f3sb7"]
 [ext_resource type="PackedScene" uid="uid://dp6p48hjwd61o" path="res://player.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://ucqrpajnfci2" path="res://zombai.tscn" id="3_tlwt5"]
 
 [node name="World" type="Node2D" unique_id=956432380]
 
@@ -16,3 +17,12 @@ tile_set = ExtResource("1_f3sb7")
 [node name="Player" parent="." unique_id=1926372411 instance=ExtResource("2_fj7yv")]
 position = Vector2(925, 925)
 speed = 300.0
+
+[node name="Zombai" parent="." unique_id=394012042 instance=ExtResource("3_tlwt5")]
+position = Vector2(1550, 870)
+
+[node name="Zombai2" parent="." unique_id=769296900 instance=ExtResource("3_tlwt5")]
+position = Vector2(147, 650)
+
+[node name="Zombai3" parent="." unique_id=1197894016 instance=ExtResource("3_tlwt5")]
+position = Vector2(954, 402)

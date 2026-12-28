@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ucqrpajnfci2"]
+
+[ext_resource type="Script" uid="uid://dbmw4xf5ggn62" path="res://zombai.gd" id="1_cb02j"]
+[ext_resource type="Texture2D" uid="uid://cn5b23d6eh5do" path="res://kenney_top-down-shooter/PNG/Zombie 1/zoimbie1_hold.png" id="1_vnw4r"]
+[ext_resource type="Script" uid="uid://bqrgp1eup85mn" path="res://health.gd" id="3_viii8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_svwnt"]
+radius = 16.0
+
+[node name="Zombai" type="CharacterBody2D" unique_id=394012042]
+motion_mode = 1
+script = ExtResource("1_cb02j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=721028331]
+texture = ExtResource("1_vnw4r")
+offset = Vector2(5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=361612196]
+position = Vector2(5, 0)
+shape = SubResource("CircleShape2D_svwnt")
+
+[node name="Health" type="Node2D" parent="." unique_id=177730049]
+script = ExtResource("3_viii8")
+
+[connection signal="damaged" from="Health" to="." method="_on_health_damaged"]
+[connection signal="died" from="Health" to="." method="_on_health_died"]

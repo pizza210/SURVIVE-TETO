@@ -24,3 +24,16 @@ func shoot():
 	get_parent().add_child(b)
 	b.global_transform = $Muzzel.global_transform
 	
+
+
+func _on_health_died() -> void:
+	set_physics_process(false)
+	hide()
+	await get_tree().create_timer(1.5).timeout
+	get_tree().reload_current_scene()
+
+
+func _on_health_damaged() -> void:
+	$Sprite2D.modulate = Color.RED
+	create_tween().tween_property($Sprite2D, "modulate", Color.WHITE, 0.2)
+	print("Player health: ", $Health.health)

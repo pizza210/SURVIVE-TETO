@@ -12,6 +12,8 @@ func _physics_process(delta):
 
 
 func _on_body_entered(body):
+	if body.has_node("Health"):
+		body.get_node("Health").take_damage(1)
 	if body.is_in_group("player"):
 		return
 	queue_free()
