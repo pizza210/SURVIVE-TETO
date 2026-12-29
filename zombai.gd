@@ -22,6 +22,7 @@ func _physics_process(delta):
 
 
 func _on_health_died() -> void:
+	get_tree().call_group("hud", "add_score", 1)
 	set_physics_process(false)
 	$CollisionShape2D.set_deferred("disabled", true)
 	

@@ -32,7 +32,7 @@ position = Vector2(35, 9)
 
 [node name="Health" type="Node2D" parent="." unique_id=1156798075]
 script = ExtResource("4_hqtel")
-max_health = 5
+max_health = 6
 
 [connection signal="damaged" from="Health" to="." method="_on_health_damaged"]
 [connection signal="died" from="Health" to="." method="_on_health_died"]
