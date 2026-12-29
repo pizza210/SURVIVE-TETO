@@ -29,8 +29,6 @@ func shoot():
 func _on_health_died() -> void:
 	set_physics_process(false)
 	hide()
-	await get_tree().create_timer(1.5).timeout
-	get_tree().reload_current_scene()
 
 
 func _on_health_damaged() -> void:

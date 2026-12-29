@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://82ao530n0b4p" path="res://spawner.gd" id="3_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://ucqrpajnfci2" path="res://zombai.tscn" id="4_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://bqa12sv78t3s" path="res://hud.tscn" id="5_036b0"]
+[ext_resource type="PackedScene" uid="uid://04lujs2bmp23" path="res://game_over.tscn" id="6_dwbse"]
 
 [node name="World" type="Node2D" unique_id=956432380]
 
@@ -43,5 +44,7 @@ position = Vector2(60, 1030)
 position = Vector2(1860, 1030)
 
 [node name="HUD" parent="." unique_id=1370684140 instance=ExtResource("5_036b0")]
+
+[node name="GameOver" parent="." unique_id=639132227 instance=ExtResource("6_dwbse")]
 
 [connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_timer_timeout"]
