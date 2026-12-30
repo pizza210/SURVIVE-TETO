@@ -2,6 +2,7 @@ extends Node2D
 
 signal died
 signal damaged
+signal healed
 
 @export var max_health = 3
 var health = 0
@@ -16,3 +17,7 @@ func take_damage(amount):
 	damaged.emit()
 	if health <= 0:
 		died.emit()
+
+func heal(amount):
+	health = min(health + amount, max_health)
+	healed.emit()

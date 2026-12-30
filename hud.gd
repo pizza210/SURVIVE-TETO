@@ -7,6 +7,7 @@ func _ready():
 	player_health = get_tree().get_first_node_in_group("player").get_node("Health")
 	$HealthBar.max_value = player_health.max_health
 	player_health.damaged.connect(update_health)
+	player_health.healed.connect(update_health)
 	update_health()
 	
 	

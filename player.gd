@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-
 @export var speed = 250.0
 @export var bullet_scene : PackedScene
 @export var fire_rate = 0.15
@@ -18,20 +17,17 @@ func _physics_process(delta):
 		shoot()
 		cooldown = fire_rate
 
-
 func shoot():
 	var b = bullet_scene.instantiate()
 	get_parent().add_child(b)
 	b.global_transform = $Muzzel.global_transform
-	
-
 
 func _on_health_died() -> void:
 	set_physics_process(false)
 	hide()
 
-
 func _on_health_damaged() -> void:
 	$Sprite2D.modulate = Color.RED
 	create_tween().tween_property($Sprite2D, "modulate", Color.WHITE, 0.2)
 	print("Player health: ", $Health.health)
+	$DamageSound.play()

@@ -1,6 +1,5 @@
 extends CanvasLayer
 
-
 const SAVE_PATH = "user://highscore.save"
 
 func _ready():
@@ -31,7 +30,6 @@ func save_best(value):
 	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	file.store_32(value)
 	
-
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false

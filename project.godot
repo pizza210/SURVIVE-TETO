@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Survive The Night!"
+config/name="SURVIVE TETO!"
 run/main_scene="uid://cel8uv0piqb63"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
